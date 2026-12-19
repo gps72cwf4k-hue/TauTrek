@@ -54,7 +54,7 @@ Tau Trek — сайт клуба однодневных и двухдневны�
 
 ## Сайт в интернете (Render)
 
-Сайт: https://ВАШ-АДРЕС.onrender.com <!-- TODO: вставить адрес после деплоя -->
+Сайт: https://tautrek.onrender.com (админка: https://tautrek.onrender.com/admin.html)
 
 1. На [render.com](https://render.com) войти через GitHub.
 2. **New → Postgres**, тариф Free. После создания скопировать **External Database URL**.
