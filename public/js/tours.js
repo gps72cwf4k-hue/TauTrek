@@ -1,21 +1,24 @@
-// Features of the tours page: cards from data with filter and search (R3),
-// sorting, favourites and a modal window with tour details (extras).
+// страница туров: карточки, фильтр и поиск (R3)
+// + сортировка, избранное и модалка
+// туры приходят с сервера: GET /api/tours
 
 const cardsContainer = document.querySelector("#tour-cards");
 const emptyMessage = document.querySelector("#tours-empty");
+const statusMessage = document.querySelector("#tours-status");
 const searchInput = document.querySelector("#tour-search");
 const sortSelect = document.querySelector("#tour-sort");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
-// Current state of the controls
+// все туры с сервера и текущий фильтр
+let tours = [];
 let activeCategory = "all";
 
 function formatPrice(price) {
   return price.toLocaleString("ru-RU") + " ₸";
 }
 
-// ---------- R3 · Cards from data ----------
-// Builds one card element for a tour object with createElement and textContent.
+// карточки (R3)
+// создаем карточку тура через createElement
 function createCard(tour) {
   const card = document.createElement("article");
   card.className = "card";
@@ -36,6 +39,7 @@ function createCard(tour) {
   const badge = document.createElement("span");
   badge.className = "card__badge";
   badge.textContent = tour.badge;
+  badge.hidden = !tour.badge; // у нового тура плашки может не быть
 
   const title = document.createElement("h2");
   title.className = "h3";
@@ -47,7 +51,7 @@ function createCard(tour) {
 
   const text = document.createElement("p");
   text.className = "card__text";
-  text.textContent = tour.text;
+  text.textContent = tour.summary;
 
   const footer = document.createElement("div");
   footer.className = "card__footer";
@@ -68,16 +72,16 @@ function createCard(tour) {
   return card;
 }
 
-// Clears the container and draws the given tours; shows a message if the list is empty.
+// очищаем и рисуем карточки заново, если ничего нет пишем сообщение
 function renderCards(list) {
   cardsContainer.replaceChildren();
   list.forEach((tour) => cardsContainer.append(createCard(tour)));
   emptyMessage.hidden = list.length > 0;
 }
 
-// ---------- Extra · Favourites ----------
-// A heart button on each card adds the tour to favourites or removes it.
-// The list is saved in localStorage; getFavourites() and the header counter are in common.js.
+// избранное
+// сердечко добавляет тур в избранное или убирает
+// хранится в localStorage, getFavourites() в common.js
 function setFavouriteButtonState(button, isFavourite) {
   button.classList.toggle("active", isFavourite);
   button.textContent = isFavourite ? "♥" : "♡";
@@ -109,8 +113,8 @@ function createFavouriteButton(tourId) {
   return button;
 }
 
-// ---------- Extra · Sort ----------
-// Returns a sorted copy of the list (the original array stays unchanged).
+// сортировка
+// возвращает отсортированную копию, исходный массив не трогаем
 function sortTours(list, sortValue) {
   const sorted = [...list];
   if (sortValue === "price-asc") {
@@ -125,8 +129,8 @@ function sortTours(list, sortValue) {
   return sorted;
 }
 
-// ---------- R3 · Filter and search ----------
-// Applies the category filter, the search text and the sort order, then redraws.
+// фильтр и поиск (R3)
+// фильтруем, ищем, сортируем и перерисовываем
 function updateCards() {
   const query = searchInput.value.trim().toLowerCase();
 
@@ -150,8 +154,8 @@ filterButtons.forEach((button) => {
 searchInput.addEventListener("input", updateCards);
 sortSelect.addEventListener("change", updateCards);
 
-// ---------- Extra · Modal window ----------
-// "Подробнее" opens a window with tour details; it closes with ×, a click outside and Esc.
+// модальное окно
+// по кнопке Подробнее открывается окно, закрывается крестиком, кликом мимо или Esc
 const modal = document.querySelector("#tour-modal");
 const modalCloseButton = modal.querySelector(".modal__close");
 
@@ -159,8 +163,9 @@ function openModal(tour) {
   document.querySelector("#modal-image").src = tour.image;
   document.querySelector("#modal-image").alt = tour.alt;
   document.querySelector("#modal-badge").textContent = tour.badge;
+  document.querySelector("#modal-badge").hidden = !tour.badge;
   document.querySelector("#modal-title").textContent = tour.name;
-  document.querySelector("#modal-text").textContent = tour.details;
+  document.querySelector("#modal-text").textContent = tour.details || tour.summary;
   document.querySelector("#modal-level").textContent = categoryNames[tour.category];
   document.querySelector("#modal-distance").textContent = `${tour.distance} км`;
   document.querySelector("#modal-duration").textContent = tour.duration;
@@ -180,7 +185,7 @@ function closeModal() {
 
 modalCloseButton.addEventListener("click", closeModal);
 
-// A click on the dark overlay (not inside the window) closes the modal
+// клик по темному фону закрывает модалку
 modal.addEventListener("click", (event) => {
   if (event.target === modal) {
     closeModal();
@@ -193,4 +198,25 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-updateCards();
+// загрузка туров с сервера
+// пока ждём - "Загрузка…", если сервер не ответил - сообщение об ошибке
+async function loadTours() {
+  statusMessage.textContent = "Загрузка туров…";
+  statusMessage.hidden = false;
+
+  try {
+    const response = await fetch("/api/tours");
+    // fetch не считает 404 или 500 ошибкой, поэтому проверяем сами
+    if (!response.ok) {
+      throw new Error("Сервер ответил " + response.status);
+    }
+    tours = await response.json();
+    statusMessage.hidden = true;
+    updateCards();
+  } catch (error) {
+    console.error(error);
+    statusMessage.textContent = "Не удалось загрузить туры. Проверьте, что сервер запущен, и обновите страницу.";
+  }
+}
+
+loadTours();

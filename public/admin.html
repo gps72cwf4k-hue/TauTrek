@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Админка Tau Trek: заявки и туры.">
+  <meta name="robots" content="noindex">
+  <title>Админка — Tau Trek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=Spectral:ital,wght@0,500;0,600;1,400;1,500&amp;display=swap">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">Tau<span>Trek</span></a>
+
+      <nav class="nav" id="site-nav" aria-label="Главное меню">
+        <ul class="nav__list list-reset">
+          <li><a class="nav__link" href="index.html">Главная</a></li>
+          <li><a class="nav__link" href="tours.html">Туры</a></li>
+          <li><a class="nav__link" href="guides.html">Гиды</a></li>
+          <li><a class="nav__link" href="gallery.html">Галерея</a></li>
+          <li><a class="nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <a class="button header-cta" href="contacts.html">Записаться</a>
+
+      <div class="header-controls">
+        <a class="fav-counter" href="tours.html" aria-label="Избранные туры">
+          <span aria-hidden="true">♥</span>
+          <span class="fav-counter__num">0</span>
+        </a>
+        <button class="theme-toggle" type="button" aria-label="Включить тёмную тему">☾</button>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- админка: в меню сайта ссылки нет, открывается по адресу /admin.html -->
+    <section class="section">
+      <div class="container">
+        <h1>Админка</h1>
+        <p class="section__lead">Заявки с сайта, добавление и удаление туров.</p>
+
+        <!-- блок 1: заявки посетителей -->
+        <section class="admin-block" aria-labelledby="bookings-title">
+          <h2 id="bookings-title">Заявки</h2>
+          <p class="empty-message" id="bookings-status" role="status">Загрузка заявок…</p>
+          <div class="table-wrap">
+            <table class="schedule" id="bookings-table" hidden>
+              <thead>
+                <tr>
+                  <th scope="col">Когда пришла</th>
+                  <th scope="col">Имя</th>
+                  <th scope="col">Телефон</th>
+                  <th scope="col">E-mail</th>
+                  <th scope="col">Тур</th>
+                  <th scope="col">Дата похода</th>
+                  <th scope="col">Комментарий</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- блок 2: форма добавления тура -->
+        <section class="admin-block" aria-labelledby="add-title">
+          <h2 id="add-title">Добавить тур</h2>
+          <form class="form" id="tour-form" action="/api/tours" method="post">
+            <div class="form__row">
+              <div class="field">
+                <label for="tour-name">Название</label>
+                <input type="text" id="tour-name" name="name" maxlength="100" required>
+              </div>
+              <div class="field">
+                <label for="tour-category">Сложность</label>
+                <select id="tour-category" name="category">
+                  <option value="easy">Лёгкий</option>
+                  <option value="medium">Средний</option>
+                  <option value="hard">Сложный</option>
+                </select>
+              </div>
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label for="tour-price">Цена, ₸</label>
+                <input type="number" id="tour-price" name="price" min="1" step="1" required>
+              </div>
+              <div class="field">
+                <label for="tour-distance">Расстояние, км</label>
+                <input type="number" id="tour-distance" name="distance" min="1" step="1" required>
+              </div>
+              <div class="field">
+                <label for="tour-duration">Длительность</label>
+                <input type="text" id="tour-duration" name="duration" maxlength="30" placeholder="6 часов" required>
+              </div>
+            </div>
+            <div class="form__row">
+              <div class="field">
+                <label for="tour-badge">Плашка (необязательно)</label>
+                <input type="text" id="tour-badge" name="badge" maxlength="30" placeholder="Новичкам">
+              </div>
+              <div class="field">
+                <label for="tour-image">Фото</label>
+                <select id="tour-image" name="image">
+                  <option value="images/kok-zhailau.jpg">kok-zhailau.jpg</option>
+                  <option value="images/kok-zhailau-meadow.jpg">kok-zhailau-meadow.jpg</option>
+                  <option value="images/big-almaty-lake.jpg">big-almaty-lake.jpg</option>
+                  <option value="images/bao-night.jpg">bao-night.jpg</option>
+                  <option value="images/furmanov.jpg">furmanov.jpg</option>
+                  <option value="images/butakovka.jpg">butakovka.jpg</option>
+                  <option value="images/about.jpg">about.jpg</option>
+                  <option value="images/komsomol.jpg">komsomol.jpg</option>
+                  <option value="images/talgar-pass.jpg">talgar-pass.jpg</option>
+                  <option value="images/hero.jpg">hero.jpg</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="tour-alt">Описание фото для alt (необязательно)</label>
+              <input type="text" id="tour-alt" name="alt" maxlength="200">
+            </div>
+            <div class="field">
+              <label for="tour-summary">Коротко для карточки</label>
+              <input type="text" id="tour-summary" name="summary" required>
+            </div>
+            <div class="field">
+              <label for="tour-details">Подробно для окна «Подробнее» (необязательно)</label>
+              <textarea id="tour-details" name="details" rows="3"></textarea>
+            </div>
+            <button class="button" type="submit">Добавить тур</button>
+            <p class="form__success" id="tour-success" role="status" hidden></p>
+            <p class="form__error" id="tour-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <!-- блок 3: все туры с кнопкой удаления -->
+        <section class="admin-block" aria-labelledby="tours-title">
+          <h2 id="tours-title">Туры на сайте</h2>
+          <p class="empty-message" id="tours-status" role="status">Загрузка туров…</p>
+          <div class="table-wrap">
+            <table class="schedule" id="tours-table" hidden>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Название</th>
+                  <th scope="col">Сложность</th>
+                  <th scope="col">Цена</th>
+                  <th scope="col">Действие</th>
+                </tr>
+              </thead>
+              <tbody id="tours-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__col footer__col--wide">
+          <a class="logo footer__logo" href="index.html">Tau<span>Trek</span></a>
+          <p>Походы выходного дня в горы Заилийского Алатау с сертифицированными гидами.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Страницы сайта">
+          <h2>Страницы</h2>
+          <ul class="list-reset">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="tours.html">Туры</a></li>
+            <li><a href="guides.html">Гиды</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+
+        <section class="footer__col">
+          <h2>Контакты</h2>
+          <address>
+            <p>г. Алматы, пр. Аль-Фараби, 71</p>
+            <p><a href="tel:+77012345678">+7 701 234 56 78</a></p>
+            <p><a href="mailto:hello@tautrek.kz">hello@tautrek.kz</a></p>
+          </address>
+        </section>
+
+        <section class="footer__col">
+          <h2>Соцсети</h2>
+          <ul class="socials list-reset">
+            <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://t.me" target="_blank" rel="noopener">Telegram</a></li>
+            <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 Tau Trek. Учебный проект. Фото — <a href="gallery.html#credits">Wikimedia Commons</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

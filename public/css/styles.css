@@ -1,10 +1,7 @@
-/* =========================================================
-   Tau Trek — общий стиль для всех 5 страниц
-   Подход: mobile-first. Сначала стили для телефона,
-   потом @media для планшета (768px+) и десктопа (1024px+).
-   ========================================================= */
+/* Tau Trek - стили для всех страниц
+   mobile-first: сначала телефон, потом @media для планшета (768px) и десктопа (1024px) */
 
-/* ---------- 1. Дизайн-токены (неделя 3.2) ---------- */
+/* переменные (неделя 3.2) */
 :root {
   --forest: #22372e;
   --forest-light: #33503f;
@@ -17,7 +14,7 @@
   --ink: #1c201e;
   --muted: #5a615c;
   --line: #ddd5c5;
-  --heading: var(--forest); /* цвет заголовков — в тёмной теме светлый */
+  --heading: var(--forest); /* цвет заголовков, в темной теме светлый */
   --field-bg: var(--white);
 
   --serif: "Spectral", Georgia, "Times New Roman", serif;
@@ -28,8 +25,7 @@
   --section-space: 4rem;
 }
 
-/* Тёмная тема (Midterm 2, R2): JS ставит класс .dark на <body>,
-   и мы просто переопределяем токены */
+/* темная тема (Midterm 2, R2), класс dark ставится через js */
 body.dark {
   --sand: #141a17;
   --paper: #1b2420;
@@ -46,7 +42,7 @@ body.dark main a:not(.button) {
   color: var(--accent-soft);
 }
 
-/* ---------- 2. Мини-reset (неделя 3.1, 4.1) ---------- */
+/* reset (неделя 3.1, 4.1) */
 *,
 *::before,
 *::after {
@@ -81,7 +77,7 @@ button {
   font: inherit;
 }
 
-/* отступы только снизу — нечему схлопываться */
+/* отступы только снизу чтобы не схлопывались */
 h1,
 h2,
 h3,
@@ -131,8 +127,8 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
-/* ---------- 3. Утилиты ---------- */
-/* текст для экранных дикторов: не виден, но читается */
+/* утилиты */
+/* скрытый текст для скринридеров */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -170,7 +166,7 @@ textarea:focus-visible {
   margin-bottom: 2.5rem;
 }
 
-/* короткая черта перед подписью — как на топографической карте */
+/* черточка перед подписью */
 .eyebrow {
   display: flex;
   align-items: center;
@@ -188,13 +184,13 @@ textarea:focus-visible {
   background: currentColor;
 }
 
-/* ---------- 4. Кнопки — один стиль на весь сайт ---------- */
+/* кнопки */
 .button {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
-  padding: 0.75em 1.35em; /* em: отступ растёт вместе с текстом кнопки */
-  border: 1px solid transparent; /* прозрачная рамка — при hover ничего не прыгает */
+  padding: 0.75em 1.35em; /* в em чтобы зависело от размера текста */
+  border: 1px solid transparent; /* прозрачная рамка чтобы при hover не прыгало */
   border-radius: var(--radius);
   background: var(--accent);
   color: var(--white);
@@ -234,10 +230,7 @@ textarea:focus-visible {
   color: var(--forest);
 }
 
-/* =========================================================
-   HEADER + бургер (одинаковый на всех страницах)
-   Бургер открывается через JavaScript (js/common.js)
-   ========================================================= */
+/* шапка и бургер (бургер открывается в js/common.js) */
 .site-header {
   position: sticky;
   top: 0;
@@ -248,7 +241,7 @@ textarea:focus-visible {
 
 .site-header__inner {
   display: flex;
-  flex-wrap: wrap; /* на телефоне меню падает на новую строку */
+  flex-wrap: wrap; /* на телефоне меню переносится вниз */
   justify-content: space-between;
   align-items: center;
   padding-top: 0.75rem;
@@ -280,7 +273,7 @@ textarea:focus-visible {
   gap: 0.25rem;
 }
 
-/* Кнопка темы и бургер — обычные <button>, сбрасываем стили браузера */
+/* убираем стандартные стили у кнопок темы и бургера */
 .theme-toggle,
 .burger {
   border: 0;
@@ -320,7 +313,7 @@ textarea:focus-visible {
   transition: transform 0.2s, opacity 0.2s;
 }
 
-/* открытый бургер (класс .open ставит common.js) превращается в крестик */
+/* открытый бургер становится крестиком */
 .burger.open span:nth-child(1) {
   transform: translateY(6.5px) rotate(45deg);
 }
@@ -336,11 +329,11 @@ textarea:focus-visible {
 .nav {
   display: none; /* на телефоне меню скрыто */
   flex-basis: 100%;
-  order: 3; /* меню падает под логотип и кнопки */
+  order: 3; /* меню под логотипом */
 }
 
 .nav.open {
-  display: block; /* открыли бургер — меню появилось */
+  display: block; /* бургер открыт - показываем меню */
 }
 
 .nav__list {
@@ -362,18 +355,16 @@ textarea:focus-visible {
   color: var(--accent);
 }
 
-/* текущая страница */
+/* активная ссылка */
 .nav__link--active {
   color: var(--accent);
 }
 
 .header-cta {
-  display: none; /* кнопка в шапке только на десктопе */
+  display: none; /* эта кнопка только на десктопе */
 }
 
-/* =========================================================
-   FOOTER (одинаковый на всех страницах)
-   ========================================================= */
+/* футер */
 .site-footer {
   background: var(--forest);
   color: rgb(255 255 255 / 80%);
@@ -383,7 +374,7 @@ textarea:focus-visible {
 
 .footer__cols {
   display: flex;
-  flex-direction: column; /* телефон: одна колонка */
+  flex-direction: column; /* на телефоне в одну колонку */
   gap: 2rem;
 }
 
@@ -448,18 +439,14 @@ textarea:focus-visible {
   margin: 0;
 }
 
-/* =========================================================
-   СЕКЦИИ. У каждой — своя уникальная структура.
-   ========================================================= */
-
-/* ---------- Главная · 1. Hero: текст прижат к низу слева ---------- */
+/* главная - hero */
 .hero {
   display: flex;
   align-items: flex-end;
   min-height: 82vh;
   padding: 6rem 0 3.5rem;
   color: var(--white);
-  /* затемняем только низ, чтобы небо и горы остались видны */
+  /* затемнение снизу чтобы текст читался */
   background:
     linear-gradient(to top, rgb(18 28 23 / 88%) 0%, rgb(18 28 23 / 45%) 45%, rgb(18 28 23 / 5%) 100%),
     var(--forest) url("../images/hero.jpg") center bottom / cover no-repeat;
@@ -500,7 +487,7 @@ textarea:focus-visible {
   margin-top: 1.75rem;
 }
 
-/* ---------- Главная · 2. Split: картинка + текст ---------- */
+/* главная - картинка и текст */
 .split {
   display: flex;
   flex-direction: column;
@@ -528,10 +515,10 @@ textarea:focus-visible {
   color: var(--accent);
 }
 
-/* ---------- Главная · 3. Цифры: заголовок + 4 числа ---------- */
+/* главная - цифры */
 .stats {
   display: flex;
-  flex-wrap: wrap; /* телефон и планшет: 2 × 2 */
+  flex-wrap: wrap; /* на телефоне и планшете 2 на 2 */
   border-top: 1px solid var(--forest);
 }
 
@@ -558,7 +545,7 @@ textarea:focus-visible {
   font-size: 0.9375rem;
 }
 
-/* ---------- Главная · 4. CTA-баннер: текст + кнопка в строку ---------- */
+/* главная - баннер с кнопкой */
 .cta {
   display: flex;
   flex-direction: column;
@@ -579,7 +566,7 @@ textarea:focus-visible {
   margin: 0;
 }
 
-/* ---------- Туры · 1. Карточки туров с прижатым футером ---------- */
+/* туры - карточки */
 .cards {
   display: grid;
   grid-template-columns: 1fr;
@@ -613,7 +600,7 @@ textarea:focus-visible {
 }
 
 .card__body {
-  position: relative; /* картинка при zoom не налезает на текст */
+  position: relative; /* чтобы картинка при zoom не налезала на текст */
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -633,7 +620,7 @@ textarea:focus-visible {
 }
 
 .card__footer {
-  margin-top: auto; /* прижимает футер к низу карточки */
+  margin-top: auto; /* футер карточки вниз */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -649,7 +636,7 @@ textarea:focus-visible {
   color: var(--heading);
 }
 
-/* ---------- Туры · 1a. Поиск, фильтр и сортировка (Midterm 2, R3) ---------- */
+/* туры - поиск, фильтр, сортировка (Midterm 2, R3) */
 .tours-toolbar {
   display: flex;
   flex-direction: column;
@@ -739,7 +726,7 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
-/* ---------- Туры · 1c. Избранное: кнопка на карточке и счётчик в шапке ---------- */
+/* туры - избранное и счетчик */
 .fav-btn {
   position: absolute;
   top: 0.75rem;
@@ -782,7 +769,7 @@ textarea:focus-visible {
   color: var(--accent);
 }
 
-/* ---------- Туры · 1b. Модальное окно с деталями тура ---------- */
+/* туры - модальное окно */
 .modal {
   position: fixed;
   inset: 0;
@@ -853,12 +840,12 @@ textarea:focus-visible {
   font-weight: 500;
 }
 
-/* пока модалка открыта, страница под ней не скроллится */
+/* когда модалка открыта страница не скроллится */
 body.modal-open {
   overflow: hidden;
 }
 
-/* ---------- Главная · Таймер до ближайшего похода ---------- */
+/* главная - таймер */
 .countdown-section {
   background: var(--forest);
   color: rgb(255 255 255 / 85%);
@@ -904,7 +891,7 @@ body.modal-open {
   color: var(--accent-soft);
 }
 
-/* ---------- Галерея · Слайдер ---------- */
+/* галерея - слайдер */
 .slider {
   position: relative;
   overflow: hidden;
@@ -958,9 +945,9 @@ body.modal-open {
   color: var(--muted);
 }
 
-/* ---------- Туры · 2. Таблица расписания ---------- */
+/* туры - таблица расписания */
 .table-wrap {
-  overflow-x: auto; /* на телефоне таблица скроллится сама, а не вся страница */
+  overflow-x: auto; /* на телефоне скроллится только таблица */
 }
 
 .schedule {
@@ -1000,7 +987,7 @@ body.modal-open {
   color: var(--accent);
 }
 
-/* ---------- Туры · 3. Шаги: номер-кружок + текст ---------- */
+/* туры - шаги */
 .steps {
   max-width: 44rem;
   border-left: 1px solid var(--line);
@@ -1011,7 +998,7 @@ body.modal-open {
   display: flex;
   align-items: flex-start;
   gap: 1.25rem;
-  margin-left: -1.25rem; /* кружок садится ровно на линию */
+  margin-left: -1.25rem; /* чтобы кружок был на линии */
   padding-bottom: 2rem;
 }
 
@@ -1023,7 +1010,7 @@ body.modal-open {
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-shrink: 0; /* кружок не сжимается */
+  flex-shrink: 0; /* чтобы кружок не сжимался */
   width: 2.5rem;
   height: 2.5rem;
   border: 1px solid var(--accent);
@@ -1045,7 +1032,7 @@ body.modal-open {
   color: var(--muted);
 }
 
-/* ---------- Гиды · 1. Команда: карточки «аватар слева» по 2 ---------- */
+/* гиды - команда */
 .team {
   display: flex;
   flex-direction: column;
@@ -1091,7 +1078,7 @@ body.modal-open {
   color: var(--muted);
 }
 
-/* ---------- Гиды · 2. Отзывы: цитаты со сдвигом влево/вправо ---------- */
+/* гиды - отзывы */
 .reviews {
   display: flex;
   flex-direction: column;
@@ -1126,7 +1113,7 @@ body.modal-open {
   color: var(--muted);
 }
 
-/* ---------- Галерея · 1. Мозаика: большое фото + сетка 2×2 ---------- */
+/* галерея - мозаика */
 .mosaic {
   display: flex;
   flex-direction: column;
@@ -1145,7 +1132,7 @@ body.modal-open {
 }
 
 .mosaic__grid .photo {
-  flex: 1 1 40%; /* по два в ряд */
+  flex: 1 1 40%; /* по 2 в ряд */
 }
 
 .photo {
@@ -1172,11 +1159,11 @@ body.modal-open {
   color: var(--muted);
 }
 
-/* ---------- Галерея · 2. Сезоны: горизонтальная лента ---------- */
+/* галерея - сезоны */
 .seasons {
   display: flex;
   gap: 1rem;
-  overflow-x: auto; /* на телефоне листается пальцем вбок */
+  overflow-x: auto; /* на телефоне листается вбок */
   padding-bottom: 0.75rem;
 }
 
@@ -1208,7 +1195,7 @@ body.modal-open {
   opacity: 0.8;
 }
 
-/* ---------- Контакты · 1. Форма + блок с контактами ---------- */
+/* контакты - форма */
 .contact {
   display: flex;
   flex-direction: column;
@@ -1288,6 +1275,25 @@ body.dark .field__error {
   font-weight: 500;
 }
 
+/* ошибка от сервера под формой */
+.form__error {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid #c0392b;
+  border-radius: var(--radius);
+  background: rgb(192 57 43 / 12%);
+  font-weight: 500;
+}
+
+/* админка: таблицы и форма во всю ширину */
+.admin-block + .admin-block {
+  margin-top: 3rem;
+}
+
+.admin-block .schedule td {
+  overflow-wrap: anywhere;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -1333,7 +1339,7 @@ body.dark .field__error {
   font-weight: 500;
 }
 
-/* ---------- Контакты · 2. FAQ: аккордеон ---------- */
+/* контакты - FAQ */
 .faq {
   max-width: 48rem;
   margin: 0 auto;
@@ -1388,7 +1394,7 @@ body.dark .field__error {
   color: var(--accent);
 }
 
-/* ответ скрыт, пока у пункта нет класса .open (ставит js/contacts.js) */
+/* ответ скрыт пока нет класса open */
 .faq__answer {
   display: none;
 }
@@ -1403,9 +1409,7 @@ body.dark .field__error {
   color: var(--muted);
 }
 
-/* =========================================================
-   ПЛАНШЕТ: 768px и шире
-   ========================================================= */
+/* планшет (от 768px) */
 @media (min-width: 768px) {
   :root {
     --section-space: 5.5rem;
@@ -1420,7 +1424,7 @@ body.dark .field__error {
     font-size: 2.375rem;
   }
 
-  /* меню в строку, бургер прячем */
+  /* меню в строку, бургер скрываем */
   .burger {
     display: none;
   }
@@ -1452,7 +1456,7 @@ body.dark .field__error {
     text-underline-offset: 6px;
   }
 
-  /* футер: 2 × 2 */
+  /* футер 2 на 2 */
   .footer__cols {
     flex-direction: row;
     flex-wrap: wrap;
@@ -1482,7 +1486,7 @@ body.dark .field__error {
     padding: 3rem;
   }
 
-  /* карточки: 2 в ряд */
+  /* карточки по 2 */
   .cards {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1538,9 +1542,7 @@ body.dark .field__error {
   }
 }
 
-/* =========================================================
-   ДЕСКТОП: 1024px и шире
-   ========================================================= */
+/* десктоп (от 1024px) */
 @media (min-width: 1024px) {
   .container {
     padding-left: 2rem;
@@ -1558,7 +1560,7 @@ body.dark .field__error {
     font-size: 0.9375rem;
   }
 
-  /* футер: 4 колонки */
+  /* футер в 4 колонки */
   .footer__cols {
     flex-wrap: nowrap;
     gap: 3rem;
@@ -1584,7 +1586,7 @@ body.dark .field__error {
     flex-basis: 30rem;
   }
 
-  /* цифры: 4 в одну строку, между ними тонкие линии */
+  /* цифры в одну строку с линиями между */
   .stat {
     flex: 1;
     padding: 1.75rem 1.5rem 0 0;
@@ -1600,12 +1602,12 @@ body.dark .field__error {
     font-size: 3.5rem;
   }
 
-  /* карточки: 3 в ряд */
+  /* карточки по 3 */
   .cards {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  /* мозаика: большое фото слева, 2×2 справа */
+  /* мозаика: большое фото слева, остальные справа */
   .mosaic {
     flex-direction: row;
   }
@@ -1618,12 +1620,12 @@ body.dark .field__error {
     height: 11.25rem;
   }
 
-  /* сезоны: все 4 помещаются, скролл не нужен */
+  /* сезоны все влезают, скролл не нужен */
   .season {
     flex: 1;
   }
 
-  /* контакты: форма 2/3 + инфо 1/3 */
+  /* контакты: форма 2/3, инфо 1/3 */
   .contact {
     flex-direction: row;
     align-items: flex-start;
@@ -1635,7 +1637,7 @@ body.dark .field__error {
   }
 }
 
-/* ---------- Галерея · 3. Авторы фото: мелкий текст ---------- */
+/* галерея - авторы фото */
 .credits {
   padding-top: 3rem;
   font-size: 0.875rem;

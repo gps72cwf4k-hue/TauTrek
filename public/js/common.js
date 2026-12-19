@@ -1,9 +1,8 @@
-// Shared features loaded on every page: burger menu (R1), dark/light theme (R2)
-// and the favourites counter in the header.
+// общий скрипт, подключен на всех страницах
 
-// ---------- R1 · Burger menu ----------
-// The burger button opens and closes the menu on the phone;
-// clicking a link inside the opened menu closes it.
+// бургер меню (R1)
+// на телефоне кнопка открывает и закрывает меню
+// если нажали на ссылку, меню закрывается
 const burger = document.querySelector(".burger");
 const siteNav = document.querySelector(".nav");
 
@@ -23,9 +22,8 @@ siteNav.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => setMenuOpen(false));
 });
 
-// ---------- R2 · Dark / light theme, remembered ----------
-// The button toggles the "dark" class on <body>; the choice is saved
-// in localStorage as the string "dark" or "light" and applied on every page.
+// темная тема (R2)
+// вешаем класс dark на body и сохраняем выбор в localStorage
 const themeToggle = document.querySelector(".theme-toggle");
 const THEME_KEY = "tautrek-theme";
 
@@ -44,9 +42,8 @@ themeToggle.addEventListener("click", () => {
 
 applyTheme(localStorage.getItem(THEME_KEY));
 
-// ---------- Extra · Favourites counter ----------
-// Favourite tour ids are saved in localStorage as a JSON array, e.g. "[1,5]".
-// The counter in the header shows how many there are, on every page.
+// счетчик избранного в шапке
+// id туров лежат в localStorage массивом, например [1,5]
 const FAVOURITES_KEY = "tautrek-favourites";
 const favCounterNumber = document.querySelector(".fav-counter__num");
 
@@ -59,3 +56,10 @@ function updateFavouritesCounter() {
 }
 
 updateFavouritesCounter();
+
+// названия сложности по-русски, нужны на странице туров и в админке
+const categoryNames = {
+  easy: "Лёгкий",
+  medium: "Средний",
+  hard: "Сложный"
+};

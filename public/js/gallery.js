@@ -1,5 +1,5 @@
-// Extra · Image slider: previous/next buttons and the arrow keys change the photo;
-// after the last photo it starts again from the first one (and back).
+// слайдер в галерее, листается кнопками и стрелками на клавиатуре
+// после последнего фото опять идет первое
 
 const slides = [
   { image: "images/hero.jpg", caption: "Большое Алматинское озеро с перевала", alt: "Бирюзовое Большое Алматинское озеро среди гор, вид с перевала" },
@@ -21,7 +21,7 @@ const nextButton = document.querySelector(".slider__btn--next");
 let currentSlide = 0;
 
 function showSlide(index) {
-  // % makes the index loop: after the last slide comes 0, before 0 comes the last one
+  // через % чтобы листалось по кругу
   currentSlide = (index + slides.length) % slides.length;
   const slide = slides[currentSlide];
   sliderImage.src = slide.image;
