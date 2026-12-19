@@ -52,6 +52,21 @@ Tau Trek — сайт клуба однодневных и двухдневны�
    ```
 8. Откройте сайт: http://localhost:3000. Админка: http://localhost:3000/admin.html (в меню сайта ссылки на неё нет).
 
+## Сайт в интернете (Render)
+
+Сайт: https://ВАШ-АДРЕС.onrender.com <!-- TODO: вставить адрес после деплоя -->
+
+1. На [render.com](https://render.com) войти через GitHub.
+2. **New → Postgres**, тариф Free. После создания скопировать **External Database URL**.
+3. На своём компьютере один раз создать таблицы в этой базе:
+   ```bash
+   DATABASE_URL="сюда External Database URL" npm run db
+   ```
+4. **New → Web Service** → выбрать этот репозиторий. Build Command: `npm install`, Start Command: `npm start`, тариф Free.
+5. В **Environment** добавить переменную `DATABASE_URL` = **Internal Database URL** из шага 2 → Deploy.
+
+Бесплатный сервер засыпает после 15 минут без посетителей, и первое открытие занимает около минуты.
+
 ## API
 
 Все ответы приходят в JSON.
