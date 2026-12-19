@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Tau Trek — защита</title>
-  <!-- исходник слайдов. PDF: открыть в Chrome → Печать → Сохранить как PDF (или команда из README) -->
+  <title>Tau Trek — Final Defense</title>
+  <!-- исходник слайдов. PDF: открыть в Chrome → Печать → Сохранить как PDF -->
   <style>
     @page { size: 1280px 720px; margin: 0; }
     * { box-sizing: border-box; }
@@ -40,37 +40,36 @@
 </head>
 <body>
 
-  <!-- 1. Идея (30 с) -->
+  <!-- 1. Idea (30 s) -->
   <section class="slide slide--dark">
     <p class="muted">Final Assessment · CSS 2001</p>
     <h1>Tau<span>Trek</span></h1>
-    <p class="lead">Сайт клуба походов в горы вокруг Алматы: выбрать тур по сложности и цене и оставить заявку на дату.</p>
-    <p class="muted">Для кого: новички и опытные туристы, организаторы походов</p>
-    <p class="muted">Команда: Сериккан Нуржан · Ризабеков Алишер · Турсынбек Амина · Манашева Азиза · Сабыржан Саяра</p>
-    <p class="muted">Стек: HTML, CSS, JavaScript · Node.js + Express · PostgreSQL</p>
+    <p class="lead">A website for a hiking club in the mountains around Almaty: choose a tour by difficulty and price, and book a date.</p>
+    <p class="muted">Users: beginner and experienced hikers, and the club's organizers</p>
+    <p class="muted">Team: Serikkan Nurzhan · Rizabekov Alisher · Tursynbek Amina · Manasheva Aziza · Sabyrzhan Sayara</p>
+    <p class="muted">Stack: HTML, CSS, JavaScript · Node.js + Express · PostgreSQL</p>
     <span class="num">1</span>
   </section>
 
-  <!-- 2. Демо (2 мин 30 с) -->
+  <!-- 2. Demo (2 min 30 s) -->
   <section class="slide">
-    <h2>Живое демо</h2>
+    <h2>Live demo</h2>
     <ol>
-      <li><b>Туры</b>: карточки приходят из базы (<code>GET /api/tours</code>), работают фильтр, поиск и сортировка</li>
-      <li><b>Форма с ошибкой</b>: пустое имя и неверный телефон, браузер показывает подсказки</li>
-      <li><b>Правильная форма</b>: <code>POST /api/bookings</code> → «Спасибо, …»</li>
-      <li><b>Админка</b>: новая заявка уже в списке</li>
-      <li><b>Добавляем тур</b> в админке → он появляется на странице «Туры»</li>
-      <li>Перезапускаем сервер: данные на месте</li>
+      <li><b>Tours</b>: cards come from the database (<code>GET /api/tours</code>); filter, search and sort still work</li>
+      <li><b>Wrong form</b>: empty name and a bad phone number, the browser shows error messages</li>
+      <li><b>Correct form</b>: <code>POST /api/bookings</code> → “Thank you, …”</li>
+      <li><b>Admin page</b>: the new booking is already in the list</li>
+      <li><b>Add a tour</b> on the admin page → it appears on the Tours page</li>
     </ol>
     <span class="num">2</span>
   </section>
 
-  <!-- 3. Под капотом: таблицы -->
+  <!-- 3. Under the hood: tables -->
   <section class="slide">
-    <h2>Две таблицы в PostgreSQL</h2>
+    <h2>Two tables in PostgreSQL</h2>
     <div class="cols">
       <div class="card">
-        <h3>tours: карточки</h3>
+        <h3>tours: the cards</h3>
         <ul>
           <li><code>id SERIAL PRIMARY KEY</code></li>
           <li><code>name VARCHAR(100) NOT NULL</code></li>
@@ -81,60 +80,60 @@
         </ul>
       </div>
       <div class="card">
-        <h3>bookings: заявки</h3>
+        <h3>bookings: what visitors send</h3>
         <ul>
           <li><code>id SERIAL PRIMARY KEY</code></li>
           <li><code>name VARCHAR(100)</code> · <code>CHECK length ≥ 2</code></li>
-          <li><code>phone VARCHAR(30)</code>: текст, а не число</li>
-          <li><code>email</code>, <code>message</code>: можно пусто</li>
+          <li><code>phone VARCHAR(30)</code>: text, not a number</li>
+          <li><code>email</code>, <code>message</code>: optional</li>
           <li><code>hike_date DATE NOT NULL</code></li>
           <li><code>created_at TIMESTAMP DEFAULT NOW()</code></li>
         </ul>
       </div>
     </div>
-    <p class="muted">schema.sql создаёт таблицы, seed.sql добавляет 10 туров (<code>npm run db</code>)</p>
+    <p class="muted">schema.sql creates the tables, seed.sql adds 10 tours (<code>npm run db</code>)</p>
     <span class="num">3</span>
   </section>
 
-  <!-- 4. Под капотом: routes -->
+  <!-- 4. Under the hood: routes -->
   <section class="slide">
-    <h2>Пять routes на Express</h2>
+    <h2>Five routes in Express</h2>
     <table>
-      <thead><tr><th>Route</th><th>Что делает</th><th>Ответ</th></tr></thead>
+      <thead><tr><th>Route</th><th>What it does</th><th>Answer</th></tr></thead>
       <tbody>
-        <tr><td><span class="tag">GET</span> /api/tours</td><td>все туры</td><td>200</td></tr>
-        <tr><td><span class="tag">POST</span> /api/tours</td><td>добавить тур (админка)</td><td>201 / 400</td></tr>
-        <tr><td><span class="tag">DELETE</span> /api/tours/:id</td><td>удалить тур</td><td>204 / 404</td></tr>
-        <tr><td><span class="tag">POST</span> /api/bookings</td><td>сохранить заявку</td><td>201 / 400</td></tr>
-        <tr><td><span class="tag">GET</span> /api/bookings</td><td>все заявки (админка)</td><td>200</td></tr>
+        <tr><td><span class="tag">GET</span> /api/tours</td><td>returns all tours</td><td>200</td></tr>
+        <tr><td><span class="tag">POST</span> /api/tours</td><td>adds a tour (admin page)</td><td>201 / 400</td></tr>
+        <tr><td><span class="tag">DELETE</span> /api/tours/:id</td><td>deletes a tour (admin page)</td><td>204 / 404</td></tr>
+        <tr><td><span class="tag">POST</span> /api/bookings</td><td>saves the form</td><td>201 / 400</td></tr>
+        <tr><td><span class="tag">GET</span> /api/bookings</td><td>returns all bookings (admin page)</td><td>200</td></tr>
       </tbody>
     </table>
-    <p class="muted">Данные проверяются ещё раз на сервере · placeholders <code>$1, $2</code> против SQL-инъекций · пароль только в <code>.env</code> · ошибка базы: <code>console.error</code> + 500</p>
+    <p class="muted">The server checks the data again · placeholders <code>$1, $2</code> against SQL injection · password only in <code>.env</code> · database error: <code>console.error</code> + 500</p>
     <span class="num">4</span>
   </section>
 
-  <!-- 5. Итоги (30 с) -->
+  <!-- 5. Closing (30 s) -->
   <section class="slide slide--dark">
-    <h2>Что было сложно и чему научились</h2>
+    <h2>What was hard and what we learned</h2>
     <div class="cols">
       <div>
-        <p><b>Сложно</b></p>
+        <p><b>Hard</b></p>
         <ul>
-          <li>Связать сайт, сервер и базу в одну цепочку</li>
-          <li>Ответы не только для успеха: 400, 404, 500</li>
-          <li>Дата и часовой пояс в PostgreSQL</li>
+          <li>Connecting the website, the server and the database into one chain</li>
+          <li>Handling errors, not only success: 400, 404, 500</li>
+          <li>Dates and time zones in PostgreSQL</li>
         </ul>
       </div>
       <div>
-        <p><b>Научились</b></p>
+        <p><b>Learned</b></p>
         <ul>
-          <li><code>fetch</code> + <code>async/await</code>, проверка <code>response.ok</code></li>
-          <li>REST API на Express и статус-коды</li>
-          <li>SQL, placeholders и хранение секретов в <code>.env</code></li>
+          <li><code>fetch</code> + <code>async/await</code>, checking <code>response.ok</code></li>
+          <li>A REST API in Express and status codes</li>
+          <li>SQL, placeholders and keeping secrets in <code>.env</code></li>
         </ul>
       </div>
     </div>
-    <p class="muted">Спасибо! Вопросы?</p>
+    <p class="muted">Thank you! Questions?</p>
     <span class="num">5</span>
   </section>
 
