@@ -6,8 +6,8 @@
 | Время | Кто | Часть | Слайд |
 |---|---|---|---|
 | 0:00–0:30 | Сериккан Нуржан | Идея и команда | 1 |
-| 0:30–1:10 | Турсынбек Амина | Демо: туры из базы | 2 → сайт |
-| 1:10–2:00 | Манашева Азиза | Демо: форма с ошибкой и без | сайт |
+| 0:30–1:10 | Манашева Азиза | Демо: туры из базы | 2 → сайт |
+| 1:10–2:00 | Турсынбек Амина | Демо: форма с ошибкой и без | сайт |
 | 2:00–3:00 | Сабыржан Саяра | Демо: админка | сайт |
 | 3:00–3:45 | Ризабеков Алишер | Две таблицы | 3 |
 | 3:45–4:30 | Сериккан Нуржан | Пять routes | 4 |
@@ -23,9 +23,9 @@
 
 Hello! We are team Tau Trek. Tau Trek is a website for a hiking club in the mountains around Almaty. Visitors choose a tour and send a booking. Organizers use an admin page to see bookings and manage tours.
 
-Our team is Rizabekov Alisher, Tursynbek Amina, Manasheva Aziza, Sabyrzhan Sayara, and me, Serikkan Nurzhan. For the final, we added an Express server and a PostgreSQL database. Amina will start the demo.
+Our team is Rizabekov Alisher, Tursynbek Amina, Manasheva Aziza, Sabyrzhan Sayara, and me, Serikkan Nurzhan. For the final, we added an Express server and a PostgreSQL database. Aziza will start the demo.
 
-## 2. Турсынбек Амина — туры (40 с)
+## 2. Манашева Азиза — туры (40 с)
 
 [Слайд 2, потом переключиться на вкладку с сайтом, страница «Туры». Сайт на русском — он для местных туристов.]
 
@@ -37,9 +37,9 @@ While loading, we show a "Loading" message, and if the server does not answer, a
 
 [Нажать «Сложные», потом «Все», ввести в поиск «озеро»]
 
-Filter, search and sorting still work. Aziza will show the form.
+Filter, search and sorting still work. Amina will show the form.
 
-## 3. Манашева Азиза — форма (50 с)
+## 3. Турсынбек Амина — форма (50 с)
 
 [Открыть «Контакты». Оставить имя пустым, телефон «123», нажать «Отправить заявку»]
 
@@ -53,7 +53,7 @@ Now I fill it in correctly. The data goes to the server with fetch, method POST,
 
 [Открыть вкладку с admin.html и обновить её]
 
-This is the admin page, it is not in the public menu. First, the list of bookings. Here is Aziza's booking.
+This is the admin page, it is not in the public menu. First, the list of bookings. Here is Amina's booking.
 
 [Заполнить форму «Добавить тур»: название, сложность, цена, расстояние, длительность, короткое описание, фото → «Добавить тур»]
 

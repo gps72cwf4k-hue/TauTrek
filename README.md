@@ -8,8 +8,8 @@ Tau Trek — сайт клуба однодневных и двухдневны�
 |---|---|
 | Сериккан Нуржан | Сервер: `server.js`, `db.js`, 5 routes, проверка данных на сервере |
 | Ризабеков Алишер | База данных: `database/schema.sql`, `database/seed.sql`, `database/setup.js` |
-| Турсынбек Амина | Загрузка туров с сервера: `public/js/tours.js` (fetch, «Загрузка…», ошибка, фильтр и поиск) |
-| Манашева Азиза | Отправка формы на сервер: `public/js/contacts.js`, `public/contacts.html` |
+| Манашева Азиза | Загрузка туров с сервера: `public/js/tours.js` (fetch, «Загрузка…», ошибка, фильтр и поиск) |
+| Турсынбек Амина | Отправка формы на сервер: `public/js/contacts.js`, `public/contacts.html` |
 | Сабыржан Саяра | Админка: `public/admin.html`, `public/js/admin.js`; README и презентация |
 
 ## Исправления (Fixes)
